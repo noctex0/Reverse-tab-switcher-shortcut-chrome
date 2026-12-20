@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Reverse Tab Switcher",
+  "version": "1.0.0",
+  "minimum_chrome_version": "102",
+  "description": "Labels the 9 rightmost unpinned tabs [1]-[9] from right to left and provides instant keyboard switching and last-tab toggling.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "tabGroups"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reverse Tab Switcher"
+  },
+  "commands": {
+    "switch-tab-1": {
+      "suggested_key": {
+        "default": "Alt+1"
+      },
+      "description": "Switch to rightmost unpinned tab [1]"
+    },
+    "switch-tab-2": {
+      "suggested_key": {
+        "default": "Alt+2"
+      },
+      "description": "Switch to 2nd rightmost unpinned tab [2]"
+    },
+    "switch-tab-3": {
+      "suggested_key": {
+        "default": "Alt+3"
+      },
+      "description": "Switch to 3rd rightmost unpinned tab [3]"
+    },
+    "switch-tab-4": {
+      "suggested_key": {
+        "default": "Alt+4"
+      },
+      "description": "Switch to 4th rightmost unpinned tab [4]"
+    },
+    "switch-tab-5": {
+      "description": "Switch to 5th rightmost unpinned tab [5]"
+    },
+    "switch-tab-6": {
+      "description": "Switch to 6th rightmost unpinned tab [6]"
+    },
+    "switch-tab-7": {
+      "description": "Switch to 7th rightmost unpinned tab [7]"
+    },
+    "switch-tab-8": {
+      "description": "Switch to 8th rightmost unpinned tab [8]"
+    },
+    "switch-tab-9": {
+      "description": "Switch to 9th rightmost unpinned tab [9]"
+    },
+    "toggle-last-tab": {
+      "description": "Toggle between the current tab and the previously active tab"
+    }
+  }
+}
